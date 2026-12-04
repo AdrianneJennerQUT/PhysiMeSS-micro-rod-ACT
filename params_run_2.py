@@ -25,19 +25,19 @@ else:
 max_time = 4 # set maximum simulation time (days)
 
 full_data = "false" # store full data ("true" or "false")
-save_interval = max_time; # set the interval to save full data and SVGs (days)
-im_scale = 1; # scale the SVG by im_scale when converting to PNG
+save_interval = 1/24; # set the interval to save full data and SVGs (days)
+im_scale = 2; # scale the SVG by im_scale when converting to PNG
 
-scaffold = "small"; # choose scaffold size (small = scaffold_1, large = scaffold_large)
+scaffold = "large"; # choose scaffold size ("small" = scaffold_1, "large" = scaffold_large)
 
-folder = "sim_outputs" # choose folder name
+folder = "paper_results/b_vs_etamax_vs_eta50" # choose folder name (separate sub-folders by "/")
 
-param_names = ["b", "emax", "e50_"] # parameter names (used to name sub-folders)
-var_names = ["migration_bias", "eta_max", "eta_50"] # parameter variable names in PhysiCell_settings.xml
-param_vals = [[0.7, 0.8], [1, 2, 5, 10, 20], [0, 2, 5, 10, 15, 20]] # parameter values (list of lists)
+param_names = ["seed", "b", "emax", "e50_"] # parameter names (used to name sub-folders)
+var_names = ["random_seed", "migration_bias", "eta_max", "eta_50"] # parameter variable names in PhysiCell_settings.xml
+param_vals = [[0, 1, 2, 3, 4], [0.7, 0.8], [0.1, 1, 5, 10, 20], [0, 2, 5, 10, 20]] # parameter values (list of lists)
 
 # list of variable names: 
-#  seed:                random_seed
+#  seed (for IC):       random_seed
 #  CCR for cells:       cell_definition[@name='cell'].phenotype.mechanics.cell_cell_repulsion_strength
 #  CCR for rods:        cell_definition[@name='ecm'].phenotype.mechanics.cell_cell_repulsion_strength
 #  diffusion coeff D:   diffusion_coefficient
@@ -90,8 +90,8 @@ for comb_i in range(len(sim_names)):
 
 xml_root.find('.//max_time').text = str(max_time*24*60) # set PhysiCell settings to use max_time
 xml_root.find('.//full_data/enable').text = full_data # set PhysiCell settings to record all data
-xml_root.find('.//full_data/interval').text = str(max_time*24*60) # set both save intervals for full data and SVGs
-xml_root.find('.//SVG/interval').text = str(max_time*24*60)
+xml_root.find('.//full_data/interval').text = str(save_interval*24*60) # set both save intervals for full data and SVGs
+xml_root.find('.//SVG/interval').text = str(save_interval*24*60)
 if (scaffold == "small"): # change scaffold file and domain size according to chosen scaffold
     xml_root.find('.//cell_positions/filename').text = "scaffold_1.csv"
     xml_root.find(".//x_max").text = "690"
