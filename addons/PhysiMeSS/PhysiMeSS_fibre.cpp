@@ -297,7 +297,8 @@ void PhysiMeSS_Fibre::add_potentials_from_cell(PhysiMeSS_Cell* cell)
 
                 double eta_50 = PhysiCell::parameters.doubles("eta_50");
                 double eta_max = PhysiCell::parameters.doubles("eta_max");
-                double scaling_fibre_movement = eta_max*eta_50*eta_50*eta_50*eta_50/(eta_50*eta_50*eta_50*eta_50+X_crosslink_count*X_crosslink_count*X_crosslink_count*X_crosslink_count);
+                // double scaling_fibre_movement = eta_max*eta_50*eta_50*eta_50*eta_50/(eta_50*eta_50*eta_50*eta_50+X_crosslink_count*X_crosslink_count*X_crosslink_count*X_crosslink_count);
+                double scaling_fibre_movement = eta_max*X_crosslink_count*X_crosslink_count*X_crosslink_count*X_crosslink_count/(eta_50*eta_50*eta_50*eta_50+X_crosslink_count*X_crosslink_count*X_crosslink_count*X_crosslink_count);
 
                 //std::cout<<"links: "<<X_crosslink_count<<" scalar: "<<scaling_fibre_movement<<std::endl;
 
