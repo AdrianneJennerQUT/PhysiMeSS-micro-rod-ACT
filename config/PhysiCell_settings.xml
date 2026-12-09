@@ -23,19 +23,19 @@
 	</overall>
 	
 	<parallel>
-		<omp_num_threads>12</omp_num_threads>
+		<omp_num_threads>12</omp_num_threads> <!-- 1 for reproducible simulations, higher for faster simulations -->
 	</parallel> 
 	
 	<save>
 		<folder>output</folder>  
 
 		<full_data>
-			<interval units="min">120</interval>
+			<interval units="min">60</interval>
 			<enable>true</enable>
 		</full_data>
 		
 		<SVG>
-			<interval units="min">120</interval>
+			<interval units="min">60</interval>
 			<enable>true</enable>
 		</SVG>
 		
@@ -157,8 +157,8 @@
 
           <motility>
             <speed units="micron/min">1</speed>
-            <persistence_time units="min">10</persistence_time>
-            <migration_bias units="dimensionless">0.75</migration_bias> <!-- was 0.6 -->
+            <persistence_time units="min">10</persistence_time> <!-- was 10 -->
+            <migration_bias units="dimensionless">0.8</migration_bias> <!-- was 0.6 -->
             <options>
               <enabled>true</enabled>
               <use_2D>true</use_2D>
@@ -233,6 +233,7 @@
           <state units="" description="activation status">0</state> <!-- was 0 -->
           <touching_rod units="" description="boolean touching rod">0.0</touching_rod>
           <attached_time units="" description="cumulative time of attachment">0.0</attached_time>
+          <creation_time units="" description="time of creation">0.0</creation_time>
 
           <f_length units="um" description="length of individual rod agent">0</f_length>
           <f_orien_1 units="" description="orientation in x direction">0</f_orien_1>    
@@ -432,8 +433,8 @@
       <q type="double" units="ng/microg">6.2</q> <!-- IL-2 mass to micro-rod mass ratio; 6.2 in Mason's paper -->
       <!-- <rod_mass type="double" units="microg">0</rod_mass> --> <!-- total mass of all rods in simulation, initialise at 0 to be incremented in custom.cpp; was 1.972e-6 -->
 
-      <eta_50 type="double" units="/min">5</eta_50> <!-- half effect in eta function -->
-      <eta_max type=" " units="ng/um^2">1</eta_max> <!-- max value of eta function -->
+      <eta_50 type="double" units="/min">6</eta_50> <!-- half effect in eta function -->
+      <eta_max type=" " units="ng/um^2">10</eta_max> <!-- max value of eta function -->
 
       <activation_time_thresh type="double" units="" description="cumulative touch time before activation">720</activation_time_thresh>
 
