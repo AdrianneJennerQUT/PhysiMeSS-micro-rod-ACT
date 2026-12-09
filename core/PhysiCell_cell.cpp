@@ -568,6 +568,8 @@ Cell* Cell::divide( )
 	child->copy_data( this );	
 	child->copy_function_pointers(this);
 	child->parameters = parameters;
+
+	child->custom_data["creation_time"] = PhysiCell_globals.current_time; // ML ADDED
 	
 	// evenly divide internalized substrates 
 	// if these are not actively tracked, they are zero anyway 
